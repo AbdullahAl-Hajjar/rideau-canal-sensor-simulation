@@ -1,0 +1,23 @@
+{
+  "send_interval_seconds": 10,
+  "sensors": [
+    {
+      "location": "Dow's Lake",
+      "device_id": "sensor-dows-lake",
+      "connection_string_env": "DOWS_LAKE_CONNECTION_STRING",
+      "baseline": { "ice_thickness_cm": 33.0, "surface_temp_c": -6.0, "snow_cm": 4.0, "external_temp_c": -11.0 }
+    },
+    {
+      "location": "Fifth Avenue",
+      "device_id": "sensor-fifth-avenue",
+      "connection_string_env": "FIFTH_AVENUE_CONNECTION_STRING",
+      "baseline": { "ice_thickness_cm": 29.0, "surface_temp_c": -2.5, "snow_cm": 7.0, "external_temp_c": -8.0 }
+    },
+    {
+      "location": "NAC",
+      "device_id": "sensor-nac",
+      "connection_string_env": "NAC_CONNECTION_STRING",
+      "baseline": { "ice_thickness_cm": 25.5, "surface_temp_c": -0.5, "snow_cm": 2.0, "external_temp_c": -3.0 }
+    }
+  ]
+}
