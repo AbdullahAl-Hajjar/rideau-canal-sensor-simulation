@@ -88,6 +88,8 @@ async def run_sensor(sensor, connection_string, interval, stop, dry_run):
         client = IoTHubDeviceClient.create_from_connection_string(connection_string)
         await client.connect()
     sent = 0
+    loop = asyncio.get_running_loop()
+    next_send = loop.time()
     try:
         while not stop.is_set():
             reading = sensor.next_reading()
@@ -102,8 +104,11 @@ async def run_sensor(sensor, connection_string, interval, stop, dry_run):
                 sent += 1
                 print(f"[{reading['timestamp']}] {sensor.location:<12} sent #{sent}: "
                       f"ice {reading['iceThickness']} cm, surface {reading['surfaceTemperature']} °C")
+            # Schedule on a fixed 10 s grid rather than "10 s after the last send finished";
+            # otherwise the send time adds up and a 5-minute window sometimes gets 29 readings, not 30.
+            next_send += interval
             try:
-                await asyncio.wait_for(stop.wait(), timeout=interval)
+                await asyncio.wait_for(stop.wait(), timeout=max(0, next_send - loop.time()))
             except asyncio.TimeoutError:
                 pass
     finally:
